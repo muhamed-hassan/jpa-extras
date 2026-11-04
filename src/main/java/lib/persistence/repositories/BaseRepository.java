@@ -123,6 +123,11 @@ public class BaseRepository<E> {
 		return rawData;
 	}
 	
+	public void update(E entity) {
+		
+		entityManager.merge(entity);
+	}
+	
 	// assume the order of fields in both pathsOfFields and entityUpdateModel, so it'll give a match later in the form of (fieldName and fieldValue)
 	public <U> void updateById(int id, LinkedHashSet<String> pathsOfFields, U entityUpdateModel) {
 		
